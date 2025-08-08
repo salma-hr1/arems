@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espece index{% endblock %}
+
+{% block body %}
+    <h1>Espece index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Habitat</th>
+                <th>Image</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        <div class="container mt-4">
+            <div class="row">
+                {% for espece in especes %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <img src="{{ espece.image }}" class="card-img-top" alt="{{ espece.nom }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ espece.nom }}</h5>
+                                <p class="card-text">{{ espece.description[:100] ~ '...' }}</p>
+                                <a href="{{ path('espece_show', {'id': espece.id}) }}" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_espece_new') }}">Create new</a>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ZoneController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+{% for zone in zones %}
+    <div>
+        <h2>{{ zone.nom }}</h2>
+        <p>{{ zone.description }}</p>
+        <img src="{{ asset('uploads/images/' ~ zone.image) }}" alt="{{ zone.nom }}">
+    </div>
+{% endfor %}
+
+{% endblock %}
